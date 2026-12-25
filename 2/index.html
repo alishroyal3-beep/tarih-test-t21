@@ -114,10 +114,10 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){save
 const tally=a=>{let g=0,d=0;a.forEach((x,i)=>{if(x>=0){d++;if(x===Q[i].a)g++}});return{g,d,b:d-g}};
 const when=t=>new Date(t).toLocaleDateString('ru-RU')+' '+new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 /* shared results: every finished attempt goes to one table that all visitors can read */
-const SB={url:'',key:''};
+const SB={url:'https://fnnhjuockxnikwyaltly.supabase.co',key:'sb_publishable_1b8E1Ozcu8CwXNlqzO4wzg_4sq-djBA'};
 const on=()=>SB.url&&SB.key;
 let board=null,boardErr=false;
-const api=(path,opt={})=>fetch(SB.url+'/rest/v1/'+path,{...opt,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',...opt.headers}}).then(r=>{if(!r.ok)throw new Error(r.status);return opt.method?null:r.json()});
+const api=(path,opt={})=>fetch(SB.url+'/rest/v1/'+path,{...opt,headers:{apikey:SB.key,'Content-Type':'application/json',...opt.headers}}).then(r=>{if(!r.ok)throw new Error(r.status);return opt.method?null:r.json()});
 let syncing=false;
 async function sync(){if(!on()||syncing)return;syncing=true;
  try{for(const t of list.filter(t=>t.done&&!t.sent)){if(!t.id){t.id=crypto.randomUUID();save()}
