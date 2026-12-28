@@ -111,7 +111,7 @@ const L='ABCD',$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 let list=[],saved=true,cur=null,view='home',open=false,ask=false;
 const ok=t=>t&&typeof t.name==='string'&&Array.isArray(t.a)&&t.a.length<=N&&t.a.every(x=>Number.isInteger(x)&&x>=-1&&x<4);
-function openBook(id){book=CAT.find(c=>c[0]===id);Q=BOOKS[id];N=Q.length;KEY='alisher-kitap-'+id;list=[];
+function openBook(id){book=CAT.find(c=>c[0]===id);Q=BOOKS[id];N=Q.length;KEY='alisher-kitap80-'+id;list=[];
  try{const d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d))list=d.filter(ok);list.forEach(t=>{while(t.a.length<N){t.a.push(-1);t.done=false}})}catch(e){}
  board=null;show('home')}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){saved=false}}
@@ -126,7 +126,7 @@ let syncing=false;
 async function sync(){if(!on()||!book||syncing)return;syncing=true;
  try{for(const t of list.filter(t=>t.done&&!t.sent)){if(!t.id){t.id=crypto.randomUUID();save()}
    const r=tally(t.a);await api('results_kitap?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({id:t.id,book:book[0],name:t.name,score:r.g,wrong:r.b})});t.sent=true;save()}
-  const id=book[0],rows=await api('results_kitap?book=eq.'+id+'&select=name,score,created_at&order=score.desc,created_at.asc&limit=500');if(book&&book[0]===id){board=rows;boardErr=false}else setTimeout(sync,0)}
+  const id=book[0],rows=await api('results_kitap?book=eq.'+id+'&created_at=gte.2026-12-28T07:55:00Z&select=name,score,created_at&order=score.desc,created_at.asc&limit=500');if(book&&book[0]===id){board=rows;boardErr=false}else setTimeout(sync,0)}
  catch(e){boardErr=true}
  syncing=false;if(view!=='quiz'){const el=$('#board');if(el)el.innerHTML=boardHtml()}}
 function boardHtml(){if(!on()||!book)return'';
